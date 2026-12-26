@@ -19,32 +19,11 @@ permissions:
     security-events: write
 
 jobs:
-    analyze:
-        name: Analyze (${{ matrix.language }})
-        runs-on: ubuntu-latest
-        strategy:
-            fail-fast: false
-            matrix:
-                include:
-                    - language: actions
-                      build-mode: none
-                    - language: javascript-typescript
-                      build-mode: none
-
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-              with:
-                  persist-credentials: false
-
-            - name: Initialize CodeQL
-              uses: github/codeql-action/init@24c7eb380a2dc368f2d129e4c65e51d172983a1e # v4
-              with:
-                  languages: ${{ matrix.language }}
-                  build-mode: ${{ matrix.build-mode }}
-                  queries: security-extended,security-and-quality
-
-            - name: Perform CodeQL Analysis
-              uses: github/codeql-action/analyze@24c7eb380a2dc368f2d129e4c65e51d172983a1e # v4
-              with:
-                  category: "/language:${{ matrix.language }}"
+  analyze:
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript]
+    uses: SamuelIVX/workflows/.github/workflows/codeql.yml@96444f3d6e8330b5d272dc7127a6201260974921 # v1.1.0
+    with:
+      language: ${{ matrix.language }}
