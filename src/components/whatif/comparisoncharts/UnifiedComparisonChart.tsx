@@ -16,6 +16,7 @@ import {
     CartesianGrid
 } from 'recharts';
 import { MoonLoader } from 'react-spinners';
+import PortfolioReplay from './PortfolioReplay';
 import styles from './charts/charts.module.css';
 import { AssetContext } from '@/components/whatif/assetselector/assetselector';
 import useYahooHistoricalData from '@/hooks/useYahooHistoricalData';
@@ -391,6 +392,10 @@ const UnifiedComparisonChart = () => {
                     </AreaChart>
                 </ResponsiveContainer>
             </div>
+            {!isLoading && !error && selectedAsset1 && selectedAsset2 && (
+                <PortfolioReplay key={JSON.stringify([asset1Symbol, asset2Symbol, value1[0], value2[0]])}
+                    first={results1} second={results2} a={asset1Symbol} b={asset2Symbol} />
+            )}
         </div>
     );
 };

@@ -311,3 +311,18 @@
     font-size: 16px;
     font-weight: 600;
 }
+
+.replay {
+    display: grid;
+    gap: 0.75rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+}
+
+.replay input { display: block; width: 100%; accent-color: var(--asset-1); }
+.replay details { overflow-x: auto; }
+.replay summary { cursor: pointer; }
+.replay table { width: 100%; text-align: left; white-space: nowrap; }
+.replay td, .replay th { padding: 0.5rem; border-bottom: 1px solid var(--border); }
